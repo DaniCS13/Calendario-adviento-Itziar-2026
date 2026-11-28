@@ -646,3 +646,16 @@ input {
     margin: 10px auto;
     padding: 28px 10px
 }
+
+/* Fotos PNG (p. ej. con fondo transparente): se muestran enteras y sin marco ni sombra */
+.panel img {
+    object-fit: contain
+}
+
+.panel img[src$=".png"],
+.panel img[src$=".PNG"] {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0
+}

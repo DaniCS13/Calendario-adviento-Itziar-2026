@@ -119,7 +119,7 @@
     if (anim) burst(last ? 60 : 18, last ? ["❄️", "❤️", "✨", "🎄"] : ["❤️", "✨"]);
     const s1 = last
       ? `<p class="tag">Día 24 · Nochebuena</p><h2>Una carta para ti 💌</h2><img src="${esc(d.foto)}" alt="Nosotros"><div class="carta">${C.carta.map(p => `<p>${esc(p)}</p>`).join("")}</div>`
-      : `<p class="tag">Día ${d.dia}</p><h2>¡Correcto! 🎉</h2><img src="${esc(d.foto)}" alt="Nosotros"><p class="msg">`;
+      : "";
     const s2 = `<img src="${esc(d.regalo)}" alt="Regalo"><h2>${esc(d.titulo)}</h2><p>${esc(d.descripcion)}</p>` +
       (last ? `<p class="final">${esc(C.mensajeFinal)}</p>` : "");
     if (!last) { // días 1-23: al acertar se muestra directamente el regalo (sin la foto de ustedes)
@@ -130,20 +130,31 @@
     $("#nx").onclick = e => { e.target.hidden = true; $("#s2").hidden = false; $(".panel").scrollTo({ top: 99999, behavior: "smooth" }); if (last) burst(40, ["🎄", "❤️", "❄️"]); };
   }
 
-  // Si una foto no existe, muestra un recuadro elegante en vez de romperse.
+  // Si una foto no existe, prueba con otra extensión (.jpg, .png, .jpeg, .webp) antes de rendirse.
+  // Si no existe en ninguna, muestra un recuadro elegante en vez de romperse.
+  const EXT = ["jpg", "png", "jpeg", "webp"];
   document.addEventListener("error", e => {
     const t = e.target;
-    if (t.tagName === "IMG" && t.closest(".panel")) {
-      const m = document.createElement("div"); m.className = "missing";
-      m.innerHTML = `📷<br>Falta la imagen<br><small>${esc(t.getAttribute("src"))}</small>`; t.replaceWith(m);
+    if (t.tagName !== "IMG") return;
+    const src = t.getAttribute("src") || "";
+    const m = src.match(/^(.*)\.([A-Za-z]+)$/);
+    if (m && !/^https?:/.test(src)) {
+      if (!t.dataset.orig) t.dataset.orig = src;
+      const probadas = t.dataset.tried ? t.dataset.tried.split(",") : [m[2].toLowerCase()];
+      const otra = EXT.find(x => !probadas.includes(x));
+      if (otra) { probadas.push(otra); t.dataset.tried = probadas.join(","); t.src = m[1] + "." + otra; e.stopPropagation(); return; }
+    }
+    if (t.closest(".panel")) {
+      const d = document.createElement("div"); d.className = "missing";
+      d.innerHTML = `📷<br>Falta la imagen<br><small>${esc(t.dataset.orig || src)}</small>`; t.replaceWith(d);
     }
   }, true);
 
   function nieve() {
     const s = $("#snow");
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 40; i++) {
       const e = document.createElement("span"); e.textContent = "❄";
-      e.style.cssText = `left:${Math.random() * 100}%;font-size:${7 + Math.random() * 10}px;animation-duration:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 12}s`;
+      e.style.cssText = `left:${Math.random() * 100}%;font-size:${8 + Math.random() * 14}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:-${Math.random() * 15}s`;
       s.appendChild(e);
     }
   }
@@ -192,13 +203,37 @@
     for (let k = 0; k < porLado; k++) { hueco(true, k, 2 * k * ENTRE + Math.random() * 1500); hueco(false, k, (2 * k + 1) * ENTRE + Math.random() * 1500); }
   }
 
+  // Reproductor de música: lista de canciones, anterior / pausa / siguiente y barra de progreso.
+  // Nunca suena solo: ella tiene que pulsar ▶.
   function musica() {
-    if (!C.musica) return;
-    const b = $("#musica"), a = new Audio(C.musica); a.loop = true; b.hidden = false; b.classList.add("off");
-    b.onclick = () => {
-      if (a.paused) a.play().then(() => b.classList.remove("off")).catch(() => toast("Añade la canción en assets/music/"));
-      else { a.pause(); b.classList.add("off"); }
+    const lista = (C.canciones && C.canciones.length) ? C.canciones : (C.musica ? [{ titulo: "Nuestra canción", archivo: C.musica }] : []);
+    if (!lista.length) return;
+    const a = new Audio(); a.preload = "none";
+    let i = 0, fallos = 0;
+    const el = document.createElement("div"); el.className = "player";
+    el.innerHTML = `<div class="pp" hidden><div class="pt"></div><input class="pr" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso">
+      <div class="pc"><button class="pa" aria-label="Anterior">⏮</button><button class="pl" aria-label="Reproducir o pausar">▶</button><button class="ps" aria-label="Siguiente">⏭</button></div></div>
+      <button class="pb off" aria-label="Música">🎵</button>`;
+    document.body.appendChild(el);
+    const q = x => el.querySelector(x);
+    const cargar = (n, play) => {
+      i = (n + lista.length) % lista.length;
+      a.src = lista[i].archivo; q(".pt").textContent = lista[i].titulo; q(".pr").value = 0;
+      if (play) a.play().catch(() => { });
     };
+    cargar(0, false);
+    if (lista.length < 2) { q(".pa").hidden = true; q(".ps").hidden = true; }
+    q(".pb").onclick = () => { q(".pp").hidden = !q(".pp").hidden; };
+    q(".pl").onclick = () => { fallos = 0; a.paused ? a.play().catch(() => toast("No se puede reproducir. Revisa la carpeta assets/music/")) : a.pause(); };
+    q(".pa").onclick = () => (a.currentTime > 3 ? (a.currentTime = 0) : cargar(i - 1, true));
+    q(".ps").onclick = () => cargar(i + 1, true);
+    q(".pr").oninput = e => { if (a.duration) a.currentTime = e.target.value / 100 * a.duration; };
+    a.onplay = () => { q(".pl").textContent = "⏸"; q(".pb").classList.remove("off"); };
+    a.onpause = () => { q(".pl").textContent = "▶"; q(".pb").classList.add("off"); };
+    a.onplaying = () => { fallos = 0; };
+    a.ontimeupdate = () => { if (a.duration) q(".pr").value = a.currentTime / a.duration * 100; };
+    a.onended = () => cargar(i + 1, true);
+    a.onerror = () => { fallos++; fallos < lista.length ? cargar(i + 1, true) : toast("No encuentro las canciones en assets/music/"); };
   }
 
   async function init() {
@@ -209,11 +244,13 @@
     unlocked = Number.isInteger(t) ? Math.max(0, Math.min(24, t)) : diasDesbloqueados(ahora);
     if (unlocked === 0) contador(ahora);
     if (PRUEBA) { const b = document.createElement("div"); b.className = "prueba"; b.textContent = "🧪 Modo prueba: el progreso no se guarda. Recarga para empezar de cero."; document.body.appendChild(b); }
-    grid(); nieve(); flotantes(); musica();
+    grid();
     $("#grid").onclick = e => { const b = e.target.closest(".door"); if (b) openDay(+b.dataset.d); };
     $("#cerrar").onclick = cerrar;
     $("#modal").onclick = e => { if (e.target.id === "modal") cerrar(); };
     document.onkeydown = e => { if (e.key === "Escape") cerrar(); };
+    // Lo decorativo va al final y protegido: si algo falla aquí, las puertas siguen funcionando.
+    [nieve, flotantes, musica].forEach(f => { try { f(); } catch (err) { console.error(err); } });
   }
   init();
 })();

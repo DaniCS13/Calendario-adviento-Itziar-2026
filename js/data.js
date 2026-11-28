@@ -51,38 +51,38 @@ const DIAS = [
   {
     dia: 1, tipo: "test", pregunta: "¿Donde fue nuestra primera cita?",
     opciones: ["Montjuic", "Torre Baró", "En el mirador"], correcta: "Torre Baró", pista: "Casi se me cala el coche en subida",
-    titulo: "Tu primera sorpresa", descripcion: "Un super Kinder Bueno"
+    titulo: "Tu primera sorpresa", descripcion: "Un super Kinder Bueno",
   },
   {
     dia: 2, tipo: "texto", pregunta: "¿Donde fimos en nuestro primer viaje juntos?",
     respuestas: ["Madrid"], pista: "Me acople en el ultimo mometo.",
-    titulo: "Regalo 2", descripcion: "   ✏️    "
+    titulo: "Regalo 2", descripcion: "Un super Funko Pop de Harry Potter"
   },
   {
     dia: 3, tipo: "ordenar", pregunta: "Ordena las palabras para formar la frase:",
     correcta: "Té amo, té adoro y te compro un loro", pista: "🦜",
-    titulo: "Regalo 3", descripcion: "     ✏️   "
+    titulo: "Regalo 3", descripcion: "Unos Reesee's"
   },
   {
     dia: 4, tipo: "texto", pregunta: "¿Que tres emjis uso para darte las buenas noches?",
     respuestas: ["🤍🫶🏼💖"],
-    titulo: "Regalo 4", descripcion: "     ✏️     "
+    titulo: "Regalo 4", descripcion: "Una super bolsa de regaliz"
   },
   {
     dia: 5, tipo: "test", pregunta: "¿Que dia oficialmente fuimos novios?",
     opciones: ["02/09", "01/09", "31/08"], correcta: "02/09", pista: "Hicimos lo mismo que la primera cita",
-    titulo: "Regalo 5", descripcion: "    ✏️    "
+    titulo: "Regalo 5", descripcion: "Una super bolsa de ladrillos"
   },
   {
     dia: 6, tipo: "texto", pregunta: "¿Que animal habia en un guachinche que comimos en Tenerife?",
     respuestas: ["gallinas", "Gallinas"], pista: "Te dan mucho miedo.",
-    titulo: "Regalo 6", descripcion: "    ✏️    "
+    titulo: "Regalo 6", descripcion: "Un super Mini Verse"
   },
   {
 
     dia: 7, tipo: "test", pregunta: "¿Como se llama nuestra racha?",
     opciones: ["Pere Milla", "Pocholo", "Gordito"], correcta: "Pere Milla", pista: "Mi jugador favorito",
-    titulo: "Regalo 7", descripcion: "       ✏️          "
+    titulo: "Regalo 7", descripcion: "Unas super galletas de Nutella"
   },
   {
     dia: 8, tipo: "test", pregunta: "¿Que cenamos una noche en Londres?",
