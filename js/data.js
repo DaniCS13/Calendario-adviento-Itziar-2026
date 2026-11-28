@@ -40,7 +40,7 @@ const CONFIG = {
     "Mi amor:",
     "Espero que te haya gustado este calendario de adviento que te he preparado.",
     "Gracias por cada momento vivido contigo y por los que nos quedan.",
-    "Te quiero hoy, mañana y todos los días del año.",
+    "Te quiero hoy, mañana y siempre.",
     "Te amo mucho miniña preciosa."
   ],
   // DÍA 24 · Mensaje final ✏️
