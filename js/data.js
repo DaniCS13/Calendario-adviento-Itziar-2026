@@ -130,43 +130,43 @@ const DIAS = [
     titulo: "Regalo 16", descripcion: "Una super Reese's"
   },
   {
-    dia: 17, tipo: "ordenar", pregunta: "                  ",
-    correcta: "Gracias por hacerme tan feliz", pista: "Empieza por «Gracias».",
+    dia: 17, tipo: "ordenar", pregunta: "Ordena",
+    correcta: "Eres la novia mas mejor del mundo",
     titulo: "Regalo 17", descripcion: "       ✏️          "
   },
   {
-    dia: 18, tipo: "test", pregunta: "                  ",
-    opciones: ["Brasil", "Alemania", "Japón"], correcta: "Alemania", pista: "Tierra de mercadillos navideños.",
+    dia: 18, tipo: "test", pregunta: "¿Cual es el proximo viaje mas tocho qe queremos hacer?",
+    opciones: ["Miami", "Los Angeles", "Japón"], correcta: "Alemania", pista: "Tierra de mercadillos navideños.",
     titulo: "Regalo 18", descripcion: "       ✏️          "
   },
   {
-    dia: 19, tipo: "texto", pregunta: "                  ",
-    respuestas: ["piano", "un piano", "teclado", "un teclado"], pista: "Suena muy bonito.",
+    dia: 19, tipo: "test", pregunta: "Que es lo que mas nos gusta hacer juntos",
+    respuestas: ["Comer", "ir al gym", "Ir de fiesta"], correcta: "Comer", pista: "Tenemos una lista de guardados",
     titulo: "Regalo 19", descripcion: "       ✏️          "
   },
   {
-    dia: 20, tipo: "test", pregunta: "                  ",
-    opciones: ["Cariño", "Princesa", "Vida"], correcta: "Vida", pista: "✏️ Pista personal.",
+    dia: 20, tipo: "test", pregunta: "Que cancion nos gusta mas escuchar",
+    opciones: ["Do you Remember", "Superestrella", "Bailando por Ahi"], correcta: "Superestrella", pista: "Sant Climent",
     titulo: "Regalo 20", descripcion: "       ✏️          "
   },
   {
-    dia: 21, tipo: "texto", pregunta: "                  ",
-    respuestas: ["nieve", "la nieve"], pista: "Mira cómo cae en esta página.",
+    dia: 21, tipo: "texto", pregunta: "Donde me llevas diciendo que te lleve desde verano",
+    respuestas: ["Disney", "Disneyland Paris"], pista: "No vamos a ir",
     titulo: "Regalo 21", descripcion: "       ✏️          "
   },
   {
-    dia: 22, tipo: "ordenar", pregunta: "                  ",
-    correcta: "Quiero pasar la vida contigo", pista: "Empieza por «Quiero».",
+    dia: 22, tipo: "ordenar", pregunta: "Ordena",
+    correcta: "Te amo mucho mi corasonsito", pista: "Empieza por «Quiero».",
     titulo: "Regalo 22", descripcion: "       ✏️          "
   },
   {
-    dia: 23, tipo: "test", pregunta: "                  ",
-    opciones: ["7", "8", "9"], correcta: "8", pista: "Plutón ya no cuenta.",
+    dia: 23, tipo: "texto", pregunta: "Que hago siempre con las manos cuando me despido de ti",
+    opciones: ["🫶🏽"], pista: "Es un emoji",
     titulo: "Regalo 23", descripcion: "       ✏️          "
   },
   {
-    dia: 24, tipo: "texto", pregunta: "Última prueba                  ",
-    respuestas: ["quiero", "amo", "adoro"], pista: "Lo que siento por ti.",
+    dia: 24, tipo: "texto", pregunta: "Última prueba: Cuantos besos te doy antes de irme",
+    respuestas: ["3", "tres"], pista: "En sitios de la cara",
     titulo: "El gran regalo de Navidad", descripcion: "       ✏️          "
   }
 ];
