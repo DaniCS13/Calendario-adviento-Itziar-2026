@@ -61,12 +61,12 @@ const DIAS = [
   {
     dia: 3, tipo: "ordenar", pregunta: "Ordena las palabras para formar la frase:",
     correcta: "Té amo, té adoro y te compro un loro", pista: "🦜",
-    titulo: "Regalo 3", descripcion: "Unos Reesee's"
+    titulo: "Regalo 3", descripcion: "Una super florecilla de lego"
   },
   {
     dia: 4, tipo: "texto", pregunta: "¿Que tres emjis uso para darte las buenas noches?",
     respuestas: ["🤍🫶🏼💖"],
-    titulo: "Regalo 4", descripcion: "Una super bolsa de regaliz"
+    titulo: "Regalo 4", descripcion: "Una super mascarilla para labios"
   },
   {
     dia: 5, tipo: "test", pregunta: "¿Que dia oficialmente fuimos novios?",
@@ -76,58 +76,58 @@ const DIAS = [
   {
     dia: 6, tipo: "texto", pregunta: "¿Que animal habia en un guachinche que comimos en Tenerife?",
     respuestas: ["gallinas", "Gallinas"], pista: "Te dan mucho miedo.",
-    titulo: "Regalo 6", descripcion: "Un super Mini Verse"
+    titulo: "Regalo 6", descripcion: "Un super crema de manos"
   },
   {
 
     dia: 7, tipo: "test", pregunta: "¿Como se llama nuestra racha?",
     opciones: ["Pere Milla", "Pocholo", "Gordito"], correcta: "Pere Milla", pista: "Mi jugador favorito",
-    titulo: "Regalo 7", descripcion: "Unas super galletas de Nutella"
+    titulo: "Regalo 7", descripcion: "Una super facial roller"
   },
   {
     dia: 8, tipo: "test", pregunta: "¿Que cenamos una noche en Londres?",
     opciones: ["McDonalds", "Xinolis", "Pizza"], correcta: "Xinolis", pista: "Tupper enorme",
-    titulo: "Regalo 8", descripcion: "       ✏️          "
+    titulo: "Regalo 8", descripcion: "Unas super galletas de nutella"
   },
   {
     dia: 9, tipo: "texto", pregunta: "¿Los mejores tacos donde se comen?",
     respuestas: ["Tacos Galos", "tacos galos"], pista: "",
-    titulo: "Regalo 9", descripcion: "       ✏️          "
+    titulo: "Regalo 9", descripcion: "Una super mascarilla para dedos"
   },
   {
     dia: 10, tipo: "texto", pregunta: "¿Que flores son las que mas te gustan?",
     respuestas: ["lirios", "los lirios"], pista: "",
-    titulo: "Regalo 10", descripcion: "       ✏️          "
+    titulo: "Regalo 10", descripcion: "Unos super earPods"
   },
   {
     dia: 11, tipo: "test", pregunta: "¿Con que coche te fui a buscar la primera cita?",
     opciones: ["Bora", "Picasso", "el bora"], correcta: "Bora", pista: "",
-    titulo: "Regalo 11", descripcion: "       ✏️          "
+    titulo: "Regalo 11", descripcion: "Una super bolsa de regaliz"
   },
   {
     dia: 12, tipo: "texto", pregunta: "¿Como te suelo llamar?",
     respuestas: ["Mi Pocholeta", "Mi Cachorrita"], pista: "Hay muchas formas",
-    titulo: "Regalo 12", descripcion: "       ✏️          "
+    titulo: "Regalo 12", descripcion: "Unos super kojak"
   },
   {
-    dia: 13, tipo: "ordenar", pregunta: "Ordena la frase:",
-    correcta: "Mi lugar favorito es a tu lado", pista: "Empieza por «Mi».",
-    titulo: "Regalo 13", descripcion: "       ✏️          "
+    dia: 13, tipo: "texto", pregunta: "¿Que te regale el primer dia que nos vimos?",
+    respuestas: ["la rosa", "una rosa"], pista: "Una florecilla",
+    titulo: "Regalo 13", descripcion: "Un super Mini Verse"
   },
   {
-    dia: 14, tipo: "test", pregunta: "¿En qué año llegó el ser humano a la Luna?",
-    opciones: ["1959", "1969", "1979"], correcta: "1969", pista: "Apolo 11.",
-    titulo: "Regalo 14", descripcion: "       ✏️          "
+    dia: 14, tipo: "test", pregunta: "¿A que cancion te conteste?",
+    opciones: ["TLC", "Mapa de calor", "Foxy Eyes"], correcta: "Foxy Eyes",
+    titulo: "Regalo 14", descripcion: "Una super bolsita de pikotas"
   },
   {
-    dia: 15, tipo: "texto", pregunta: "¿Cuántos días tiene febrero en un año bisiesto? (en número)",
-    respuestas: ["29", "veintinueve"], pista: "Uno más de lo normal.",
-    titulo: "Regalo 15", descripcion: "       ✏️          "
+    dia: 15, tipo: "texto", pregunta: "¿Que decimos cuando no queremos hacer algo?",
+    respuestas: ["imposible imposible"], pista: "la sotanita",
+    titulo: "Regalo 15", descripcion: "Una super florecilla"
   },
   {
     dia: 16, tipo: "texto", pregunta: "✏️ ¿Cuál fue la primera película que vimos juntos?",
     respuestas: ["titanic"], pista: "✏️ Pista personal.",
-    titulo: "Regalo 16", descripcion: "       ✏️          "
+    titulo: "Regalo 16", descripcion: "Unos super Reese's"
   },
   {
     dia: 17, tipo: "ordenar", pregunta: "Ordena la frase:",
