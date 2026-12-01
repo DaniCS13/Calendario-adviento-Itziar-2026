@@ -135,8 +135,8 @@ const DIAS = [
     titulo: "Regalo 17", descripcion: "       ✏️          "
   },
   {
-    dia: 18, tipo: "test", pregunta: "¿Cual es el proximo viaje mas tocho qe queremos hacer?",
-    opciones: ["Miami", "Los Angeles", "Japón"], correcta: "Alemania", pista: "Tierra de mercadillos navideños.",
+    dia: 18, tipo: "test", pregunta: "¿Cual es el proximo viaje mas tocho que queremos hacer?",
+    opciones: ["Miami", "Los Angeles", "Japón"], correcta: "Japón", pista: "Mira que esta lejos",
     titulo: "Regalo 18", descripcion: "       ✏️          "
   },
   {
@@ -156,7 +156,7 @@ const DIAS = [
   },
   {
     dia: 22, tipo: "ordenar", pregunta: "Ordena",
-    correcta: "Te amo mucho mi corasonsito", pista: "Empieza por «Quiero».",
+    correcta: "Te amo mucho mi corasonsito",
     titulo: "Regalo 22", descripcion: "       ✏️          "
   },
   {
