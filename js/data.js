@@ -125,47 +125,47 @@ const DIAS = [
     titulo: "Regalo 15", descripcion: "Una super florecilla"
   },
   {
-    dia: 16, tipo: "texto", pregunta: "✏️ ¿Cuál fue la primera película que vimos juntos?",
-    respuestas: ["titanic"], pista: "✏️ Pista personal.",
-    titulo: "Regalo 16", descripcion: "Unos super Reese's"
+    dia: 16, tipo: "test", pregunta: "¿Cuantos viajes hemos hecho juntos?",
+    opciones: ["10", "8", "12"], correcta: "10",
+    titulo: "Regalo 16", descripcion: "Una super Reese's"
   },
   {
-    dia: 17, tipo: "ordenar", pregunta: "Ordena la frase:",
+    dia: 17, tipo: "ordenar", pregunta: "                  ",
     correcta: "Gracias por hacerme tan feliz", pista: "Empieza por «Gracias».",
     titulo: "Regalo 17", descripcion: "       ✏️          "
   },
   {
-    dia: 18, tipo: "test", pregunta: "¿Qué país popularizó el árbol de Navidad decorado?",
+    dia: 18, tipo: "test", pregunta: "                  ",
     opciones: ["Brasil", "Alemania", "Japón"], correcta: "Alemania", pista: "Tierra de mercadillos navideños.",
     titulo: "Regalo 18", descripcion: "       ✏️          "
   },
   {
-    dia: 19, tipo: "texto", pregunta: "Tengo teclas pero no abro puertas. ¿Qué soy?",
+    dia: 19, tipo: "texto", pregunta: "                  ",
     respuestas: ["piano", "un piano", "teclado", "un teclado"], pista: "Suena muy bonito.",
     titulo: "Regalo 19", descripcion: "       ✏️          "
   },
   {
-    dia: 20, tipo: "test", pregunta: "✏️ ¿Qué apodo cariñoso uso más contigo?",
+    dia: 20, tipo: "test", pregunta: "                  ",
     opciones: ["Cariño", "Princesa", "Vida"], correcta: "Vida", pista: "✏️ Pista personal.",
     titulo: "Regalo 20", descripcion: "       ✏️          "
   },
   {
-    dia: 21, tipo: "texto", pregunta: "Soy blanco, caigo del cielo en invierno y con mis copos se hacen muñecos. ¿Qué soy?",
+    dia: 21, tipo: "texto", pregunta: "                  ",
     respuestas: ["nieve", "la nieve"], pista: "Mira cómo cae en esta página.",
     titulo: "Regalo 21", descripcion: "       ✏️          "
   },
   {
-    dia: 22, tipo: "ordenar", pregunta: "Ordena la frase:",
+    dia: 22, tipo: "ordenar", pregunta: "                  ",
     correcta: "Quiero pasar la vida contigo", pista: "Empieza por «Quiero».",
     titulo: "Regalo 22", descripcion: "       ✏️          "
   },
   {
-    dia: 23, tipo: "test", pregunta: "¿Cuántos planetas tiene el Sistema Solar?",
+    dia: 23, tipo: "test", pregunta: "                  ",
     opciones: ["7", "8", "9"], correcta: "8", pista: "Plutón ya no cuenta.",
     titulo: "Regalo 23", descripcion: "       ✏️          "
   },
   {
-    dia: 24, tipo: "texto", pregunta: "Última prueba. Completa: «Te ___ mucho»",
+    dia: 24, tipo: "texto", pregunta: "Última prueba                  ",
     respuestas: ["quiero", "amo", "adoro"], pista: "Lo que siento por ti.",
     titulo: "El gran regalo de Navidad", descripcion: "       ✏️          "
   }
