@@ -66,7 +66,7 @@ const DIAS = [
   {
     dia: 4, tipo: "texto", pregunta: "¿Que tres emjis uso para darte las buenas noches?",
     respuestas: ["🤍🫶🏼💖"],
-    titulo: "Regalo 4", descripcion: "Una super mascarilla para labios"
+    titulo: "Regalo 4", descripcion: "Unos super calcetines calentitos"
   },
   {
     dia: 5, tipo: "test", pregunta: "¿Que dia oficialmente fuimos novios?",
@@ -132,7 +132,7 @@ const DIAS = [
   {
     dia: 17, tipo: "ordenar", pregunta: "Ordena",
     correcta: "Eres la novia mas mejor del mundo",
-    titulo: "Regalo 17", descripcion: "       ✏️          "
+    titulo: "Regalo 17", descripcion: "Una super mascarilla para labios"
   },
   {
     dia: 18, tipo: "test", pregunta: "¿Cual es el proximo viaje mas tocho que queremos hacer?",
