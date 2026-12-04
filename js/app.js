@@ -1,16 +1,21 @@
 /* APP.JS · Lógica del calendario. Normalmente NO hace falta tocarlo. */
 (function () {
   "use strict";
-  const C = CONFIG, D = DIAS, KEY = "adviento-" + C.anio;
+  const C = CONFIG, D = DIAS;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\/ ]/g, "").replace(/\s+/g, " ").trim();
+  const norm = s => {
+    const t = String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\/ ]/g, "").replace(/\s+/g, " ").trim();
+    // Si la respuesta son emojis (no hay letras ni números), se comparan los emojis ignorando tono de piel y espacios.
+    return t || String(s).replace(/[\s\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/gu, "");
+  };
   const LABEL = { test: "Pregunta test", texto: "Respuesta escrita", ordenar: "Ordena la frase" };
-  // MODO PRUEBA: si la dirección lleva ?dia=N (o diaPrueba en data.js), el progreso NO se carga ni se guarda.
+  // MODO PRUEBA: con ?dia=N (o diaPrueba en data.js) el progreso se guarda APARTE del real (otra "caja"); el botón "Reiniciar prueba" lo borra.
   const PRUEBA = new URLSearchParams(location.search).get("dia") !== null || Number.isInteger(C.diaPrueba);
+  const KEY = "adviento-" + C.anio + (PRUEBA ? "-prueba" : "");
   let done = [], unlocked = 0, nuevo = null;
-  if (!PRUEBA) { try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { } }
-  const save = () => { if (PRUEBA) return; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { } };
+  try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { } };
 
   // Fecha real: se lee de la cabecera "Date" del servidor (no del reloj del móvil).
   async function fecha() {
@@ -132,7 +137,7 @@
 
   // Si una foto no existe, prueba con otra extensión (.jpg, .png, .jpeg, .webp) antes de rendirse.
   // Si no existe en ninguna, muestra un recuadro elegante en vez de romperse.
-  const EXT = ["jpg", "png", "jpeg", "webp"];
+  const EXT = ["jpg", "png", "jpeg", "webp", "JPG", "PNG", "JPEG", "WEBP"];
   document.addEventListener("error", e => {
     const t = e.target;
     if (t.tagName !== "IMG") return;
@@ -140,7 +145,7 @@
     const m = src.match(/^(.*)\.([A-Za-z]+)$/);
     if (m && !/^https?:/.test(src)) {
       if (!t.dataset.orig) t.dataset.orig = src;
-      const probadas = t.dataset.tried ? t.dataset.tried.split(",") : [m[2].toLowerCase()];
+      const probadas = t.dataset.tried ? t.dataset.tried.split(",") : [m[2]];
       const otra = EXT.find(x => !probadas.includes(x));
       if (otra) { probadas.push(otra); t.dataset.tried = probadas.join(","); t.src = m[1] + "." + otra; e.stopPropagation(); return; }
     }
@@ -243,7 +248,7 @@
     const ahora = await fecha();
     unlocked = Number.isInteger(t) ? Math.max(0, Math.min(24, t)) : diasDesbloqueados(ahora);
     if (unlocked === 0) contador(ahora);
-    if (PRUEBA) { const b = document.createElement("div"); b.className = "prueba"; b.textContent = "🧪 Modo prueba: el progreso no se guarda. Recarga para empezar de cero."; document.body.appendChild(b); }
+    if (PRUEBA) { const b = document.createElement("div"); b.className = "prueba"; b.innerHTML = "🧪 Modo prueba (se guarda aparte del progreso real) <button>Reiniciar prueba</button>"; b.querySelector("button").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); }; document.body.appendChild(b); }
     grid();
     $("#grid").onclick = e => { const b = e.target.closest(".door"); if (b) openDay(+b.dataset.d); };
     $("#cerrar").onclick = cerrar;

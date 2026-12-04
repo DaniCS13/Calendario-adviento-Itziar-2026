@@ -141,7 +141,7 @@ const DIAS = [
   },
   {
     dia: 19, tipo: "test", pregunta: "Que es lo que mas nos gusta hacer juntos",
-    respuestas: ["Comer", "ir al gym", "Ir de fiesta"], correcta: "Comer", pista: "Tenemos una lista de guardados",
+    opciones: ["Comer", "ir al gym", "Ir de fiesta"], correcta: "Comer", pista: "Tenemos una lista de guardados",
     titulo: "Regalo 19", descripcion: "       ✏️          "
   },
   {
@@ -161,7 +161,7 @@ const DIAS = [
   },
   {
     dia: 23, tipo: "texto", pregunta: "Que hago siempre con las manos cuando me despido de ti",
-    opciones: ["🫶🏽"], pista: "Es un emoji",
+    respuestas: ["🫶🏽"], pista: "Es un emoji",
     titulo: "Regalo 23", descripcion: "       ✏️          "
   },
   {
