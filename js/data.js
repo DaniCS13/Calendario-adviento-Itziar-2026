@@ -167,7 +167,7 @@ const DIAS = [
   {
     dia: 24, tipo: "texto", pregunta: "Última prueba: Cuantos besos te doy antes de irme",
     respuestas: ["3", "tres"], pista: "En sitios de la cara",
-    titulo: "El gran regalo de Navidad", descripcion: "       ✏️          "
+    titulo: "El gran regalo de Navidad", descripcion: "Una super cita por barcelona para ver las luces y cenar"
   }
 ];
 
