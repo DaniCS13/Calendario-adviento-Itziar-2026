@@ -137,32 +137,32 @@ const DIAS = [
   {
     dia: 18, tipo: "test", pregunta: "¿Cual es el proximo viaje mas tocho que queremos hacer?",
     opciones: ["Miami", "Los Angeles", "Japón"], correcta: "Japón", pista: "Mira que esta lejos",
-    titulo: "Regalo 18", descripcion: "       ✏️          "
+    titulo: "Regalo 18", descripcion: "Un super squishiiii"
   },
   {
     dia: 19, tipo: "test", pregunta: "Que es lo que mas nos gusta hacer juntos",
     opciones: ["Comer", "ir al gym", "Ir de fiesta"], correcta: "Comer", pista: "Tenemos una lista de guardados",
-    titulo: "Regalo 19", descripcion: "       ✏️          "
+    titulo: "Regalo 19", descripcion: "Una super bolsa de chocobooons"
   },
   {
     dia: 20, tipo: "test", pregunta: "Que cancion nos gusta mas escuchar",
     opciones: ["Do you Remember", "Superestrella", "Bailando por Ahi"], correcta: "Superestrella", pista: "Sant Climent",
-    titulo: "Regalo 20", descripcion: "       ✏️          "
+    titulo: "Regalo 20", descripcion: "Una super mascarilla para las ojeras"
   },
   {
     dia: 21, tipo: "texto", pregunta: "Donde me llevas diciendo que te lleve desde verano",
     respuestas: ["Disney", "Disneyland Paris"], pista: "No vamos a ir",
-    titulo: "Regalo 21", descripcion: "       ✏️          "
+    titulo: "Regalo 21", descripcion: "Un super blush de NYX"
   },
   {
     dia: 22, tipo: "ordenar", pregunta: "Ordena",
     correcta: "Te amo mucho mi corasonsito",
-    titulo: "Regalo 22", descripcion: "       ✏️          "
+    titulo: "Regalo 22", descripcion: "Una super caja de muñecos de nieve de chocolate"
   },
   {
     dia: 23, tipo: "texto", pregunta: "Que hago siempre con las manos cuando me despido de ti",
     respuestas: ["🫶🏽"], pista: "Es un emoji",
-    titulo: "Regalo 23", descripcion: "       ✏️          "
+    titulo: "Regalo 23", descripcion: "Una super mascarilla para las chichis"
   },
   {
     dia: 24, tipo: "texto", pregunta: "Última prueba: Cuantos besos te doy antes de irme",
